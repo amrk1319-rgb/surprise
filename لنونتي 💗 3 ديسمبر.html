@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لنونتي يا حبيبة قلبي 💗 3 ديسمبر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); height: 100%; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  body {
+    font-family: 'Cairo', system-ui, sans-serif;
+    background: radial-gradient(circle at center, #26121c 0%, #14090e 100%);
+    color: #ffffff;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .progress-container {
+    position: fixed;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    left: 16px;
+    right: 16px;
+    display: flex;
+    gap: 6px;
+    z-index: 20;
+    direction: rtl;
+  }
+
+  .progress-segment {
+    flex: 1;
+    height: 3.5px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff6b9d, #ff9ebb);
+    border-radius: 4px;
+    transition: width 0.35s ease;
+  }
+
+  .progress-segment.active .progress-fill,
+  .progress-segment.completed .progress-fill {
+    width: 100%;
+  }
+
+  .header {
+    position: fixed;
+    top: calc(28px + env(safe-area-inset-top, 0px));
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+    z-index: 15;
+    letter-spacing: 0.3px;
+  }
+
+  .card-wrapper {
+    width: 90%;
+    max-width: 400px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: 100%;
+    min-height: 360px;
+    background: rgba(45, 22, 34, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 143, 177, 0.16);
+    border-radius: 28px;
+    padding: 36px 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(255, 105, 155, 0.08);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  }
+
+  .card.slide-out {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.97);
+  }
+
+  .card.slide-in {
+    animation: fadeSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes fadeSlideIn {
+    0% { opacity: 0; transform: translateY(16px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .emoji-icon {
+    font-size: 54px;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+    animation: gentlePulse 2.4s infinite ease-in-out;
+  }
+
+  @keyframes gentlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  .message-text {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.75;
+    color: #fff5f8;
+    white-space: pre-line;
+  }
+
+  .tap-hint {
+    margin-top: 28px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: rgba(255, 175, 200, 0.72);
+    animation: hintBlink 2s infinite ease-in-out;
+  }
+
+  @keyframes hintBlink {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 0.95; }
+  }
+
+  .restart-btn {
+    margin-top: 26px;
+    padding: 11px 26px;
+    background: linear-gradient(135deg, #ff5e93, #d93b70);
+    border: none;
+    border-radius: 50px;
+    color: #fff;
+    font-family: 'Cairo', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 94, 147, 0.35);
+    display: none;
+  }
+
+  .restart-btn:active { transform: scale(0.95); }
+
+  .hearts-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+  }
+
+  .floating-heart {
+    position: absolute;
+    bottom: -40px;
+    opacity: 0;
+    animation: floatUp linear forwards;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 0; }
+    15% { opacity: 0.65; }
+    85% { opacity: 0.45; }
+    100% { transform: translateY(-108vh) scale(1.2) rotate(25deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="hearts-layer" id="heartsLayer"></div>
+
+  <div class="progress-container" id="progressBar"></div>
+
+  <div class="header">لنونتي يا حبيبة قلبي 💗 3 ديسمبر</div>
+
+  <div class="card-wrapper">
+    <div class="card slide-in" id="card">
+      <div class="emoji-icon" id="emojiIcon">💌</div>
+      <div class="message-text" id="messageText"></div>
+      <button class="restart-btn" id="restartBtn" onclick="restartSlides(event)">إعادة القراءة من الأول 💗</button>
+    </div>
+    <div class="tap-hint" id="tapHint">اضغطي في أي مكان وكملي</div>
+  </div>
+
+<script>
+  const slides = [
+    {
+      emoji: "💌",
+      text: `إزيك يا نونتي.. يارب تكوني بخير يقلبي
+الرسالة دي علشانك إنتي وبس يقلبي ❤️
+وعلشان وحشتيني الصراحة 🥺`
+    },
+    {
+      emoji: "📅",
+      text: `النهارده 3 ديسمبر يا نونتي
+اليوم اللي كان نفسي أشوفك قدامي وأقعد في حضنك ❤️
+اليوم اللي فكرني قد إيه أنا محظوظ بيكي ✨`
+    },
+    {
+      emoji: "🧥",
+      text: `كان نفسي النهارده أديكي الهودي بإيدي يا نونتي
+وأشوف عينيكِ وهي بتضحك وهو عليكِ
+وأشوفك مبسوطة وإنتي حواليا 🥰`
+    },
+    {
+      emoji: "📍",
+      text: `بس المسافة بينا كبيرة 😔
+ومش هعرف أشوفك بالهودي 🥺`
+    },
+    {
+      emoji: "❤️",
+      text: `بس عمر المسافة ما هتبعدك عن قلبي يا نونتي ❤️
+إنتي ساكنة جوا قلبي ومحدش يقدر ياخد مكانك ✨❤️`
+    },
+    {
+      emoji: "🫂",
+      text: `ياريت كنت جنبك دلوقتي 🫂
+أضمك ضمة تنسيكي كل التعب وكل مسافة ❤️`
+    },
+    {
+      emoji: "🎁",
+      text: `فـ اعتبري الرسالة دي حضني ليكي ❤️
+وهديتي البسيطة ✨
+وتعتبر الهودي علشان الجو برد 🙄😂`
+    },
+    {
+      emoji: "✨",
+      text: `كل سنة وإنتي حبيبتي ونونتي بتاعتي ✨
+ومهما كانت المسافة قلبي معاكي دايماً ❤️`
+    }
+  ];
+
+  let currentIndex = 0;
+  let isTransitioning = false;
+
+  const progressBar = document.getElementById('progressBar');
+  const card = document.getElementById('card');
+  const emojiIcon = document.getElementById('emojiIcon');
+  const messageText = document.getElementById('messageText');
+  const tapHint = document.getElementById('tapHint');
+  const restartBtn = document.getElementById('restartBtn');
+  const heartsLayer = document.getElementById('heartsLayer');
+
+  function initProgress() {
+    progressBar.innerHTML = '';
+    slides.forEach((_, idx) => {
+      const seg = document.createElement('div');
+      seg.className = 'progress-segment' + (idx === 0 ? ' active' : '');
+      seg.innerHTML = '<div class="progress-fill"></div>';
+      progressBar.appendChild(seg);
+    });
+  }
+
+  function updateProgress() {
+    const segments = document.querySelectorAll('.progress-segment');
+    segments.forEach((seg, idx) => {
+      seg.classList.remove('active', 'completed');
+      if (idx < currentIndex) seg.classList.add('completed');
+      if (idx === currentIndex) seg.classList.add('active');
+    });
+  }
+
+  function renderSlide(index) {
+    const slide = slides[index];
+    emojiIcon.textContent = slide.emoji;
+    messageText.textContent = slide.text;
+    updateProgress();
+
+    if (index === slides.length - 1) {
+      tapHint.textContent = "بحبك يا نونتي ❤️";
+      restartBtn.style.display = "inline-block";
+    } else {
+      tapHint.textContent = "اضغطي في أي مكان وكملي";
+      restartBtn.style.display = "none";
+    }
+  }
+
+  function nextSlide() {
+    if (isTransitioning || currentIndex >= slides.length - 1) return;
+    isTransitioning = true;
+    card.classList.remove('slide-in');
+    card.classList.add('slide-out');
+
+    setTimeout(() => {
+      currentIndex++;
+      renderSlide(currentIndex);
+      card.classList.remove('slide-out');
+      void card.offsetWidth;
+      card.classList.add('slide-in');
+      spawnBurstHearts(5);
+      isTransitioning = false;
+    }, 260);
+  }
+
+  function restartSlides(e) {
+    e.stopPropagation();
+    currentIndex = 0;
+    card.classList.remove('slide-in');
+    card.classList.add('slide-out');
+    setTimeout(() => {
+      renderSlide(0);
+      card.classList.remove('slide-out');
+      void card.offsetWidth;
+      card.classList.add('slide-in');
+    }, 220);
+  }
+
+  document.body.addEventListener('click', (e) => {
+    if (e.target.id === 'restartBtn') return;
+    nextSlide();
+  });
+
+  const heartSymbols = ['💗', '💖', '💕', '❤️', '✨'];
+
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'floating-heart';
+    heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+    heart.style.left = Math.random() * 94 + 3 + 'vw';
+    heart.style.fontSize = (Math.random() * 14 + 14) + 'px';
+    const duration = Math.random() * 4 + 5;
+    heart.style.animationDuration = duration + 's';
+    heartsLayer.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, duration * 1000);
+  }
+
+  function spawnBurstHearts(count) {
+    for (let i = 0; i < count; i++) {
+      setTimeout(createHeart, i * 120);
+    }
+  }
+
+  setInterval(createHeart, 650);
+
+  initProgress();
+  renderSlide(0);
+  spawnBurstHearts(6);
+</script>
+</body>
+</html>
